@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import confetti from 'canvas-confetti';
 import { Sparkles, Calendar as CalendarIcon, CheckCircle2, Clock } from 'lucide-react';
 import { Language, TRANSLATIONS } from '../translations';
+import { getAssetUrl } from '../utils';
 
 interface FloatingRoyalCalendarProps {
   isRevealed: boolean;
@@ -88,7 +89,7 @@ export const FloatingRoyalCalendar: React.FC<FloatingRoyalCalendarProps> = ({
                   transition={{ duration: 0.45, ease: 'easeInOut' }}
                 >
                   <img
-                    src="/calendar-closed.webp"
+                    src={getAssetUrl('/calendar-closed.webp')}
                     alt="Touch to open Princess Katty's Birthday Calendar"
                     className="w-full h-full object-contain select-none"
                     draggable={false}
@@ -110,7 +111,7 @@ export const FloatingRoyalCalendar: React.FC<FloatingRoyalCalendarProps> = ({
                   transition={{ duration: 0.5, ease: 'easeOut' }}
                 >
                   <img
-                    src="/calendar-open.webp"
+                    src={getAssetUrl('/calendar-open.webp')}
                     alt="November 11 Birthday Date Calendar"
                     className="w-full h-full object-contain select-none"
                     draggable={false}

@@ -7,7 +7,7 @@
     color: #2d1b4e;
   }
   .gradient-banner-background {
-    background-image: url('/second-banner.jpeg');
+    background-image: url('./second-banner.jpeg');
     background-size: 1000% 1000%;
     background-position: center;
     filter: blur(40px);

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { SpriteSheetAnimator } from './SpriteSheetAnimator';
+import { getAssetUrl } from '../utils';
 
 interface MagicalFairyFlightProps {
   scrollContainerRef?: React.RefObject<HTMLElement | null>;
@@ -445,7 +446,7 @@ export const MagicalFairyFlight: React.FC<MagicalFairyFlightProps> = ({
 
           {/* Animated 4x3 (12 frames) Sprite Sheet Fairy */}
           <SpriteSheetAnimator
-            src="/fairy-spritesheet-4x3.webp"
+            src={getAssetUrl('/fairy-spritesheet-4x3.webp')}
             columns={4}
             rows={3}
             totalFrames={12}

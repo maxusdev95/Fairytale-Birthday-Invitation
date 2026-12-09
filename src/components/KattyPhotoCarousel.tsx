@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronLeft, ChevronRight, Sparkles, Heart, Pause, Play, Maximize2, X } from 'lucide-react';
 import { Language, TRANSLATIONS } from '../translations';
+import { getAssetUrl } from '../utils';
 
 export interface PhotoMemory {
   id: string;
@@ -228,7 +229,7 @@ export const KattyPhotoCarousel: React.FC<KattyPhotoCarouselProps> = ({ lang = '
               transition={{ duration: 0.35, ease: 'easeInOut' }}
             >
               <img
-                src={currentPhoto.src}
+                src={getAssetUrl(currentPhoto.src)}
                 alt={currentPhoto.title}
                 className="w-full h-full object-cover select-none pointer-events-none"
                 loading="eager"
@@ -315,7 +316,7 @@ export const KattyPhotoCarousel: React.FC<KattyPhotoCarouselProps> = ({ lang = '
                   }`}
                 >
                   <img
-                    src={photo.src}
+                    src={getAssetUrl(photo.src)}
                     alt={photo.title}
                     className="w-full h-full object-cover select-none pointer-events-none"
                   />
@@ -368,7 +369,7 @@ export const KattyPhotoCarousel: React.FC<KattyPhotoCarouselProps> = ({ lang = '
               </button>
               <div className="aspect-square w-full rounded-2xl overflow-hidden">
                 <img
-                  src={currentPhoto.src}
+                  src={getAssetUrl(currentPhoto.src)}
                   alt={currentPhoto.title}
                   className="w-full h-full object-cover"
                 />

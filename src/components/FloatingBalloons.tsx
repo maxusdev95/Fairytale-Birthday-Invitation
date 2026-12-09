@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
+import { getAssetUrl } from '../utils';
 
 interface FloatingBalloonsProps {
   heroRef: React.RefObject<HTMLElement | null>;
@@ -82,7 +83,7 @@ export const FloatingBalloons: React.FC<FloatingBalloonsProps> = ({
           transition={{ duration: 1.2, delay: 0.35, type: 'spring', damping: 14 }}
         >
           <motion.img
-            src="/balloons-left.webp"
+            src={getAssetUrl('/balloons-left.webp')}
             alt="Birthday Balloons Left"
             className="w-full h-auto drop-shadow-xl"
             animate={{ y: [0, -12, 0, 10, 0], rotate: [0, 2, 0, -2, 0] }}
@@ -105,7 +106,7 @@ export const FloatingBalloons: React.FC<FloatingBalloonsProps> = ({
           transition={{ duration: 1.2, delay: 0.45, type: 'spring', damping: 14 }}
         >
           <motion.img
-            src="/balloons-right.webp"
+            src={getAssetUrl('/balloons-right.webp')}
             alt="Birthday Balloons Right"
             className="w-full h-auto drop-shadow-xl"
             animate={{ y: [0, 10, 0, -12, 0], rotate: [0, -2, 0, 2, 0] }}

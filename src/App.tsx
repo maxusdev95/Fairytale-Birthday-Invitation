@@ -9,6 +9,7 @@ import { KattyPhotoCarousel } from './components/KattyPhotoCarousel';
 import { KattyWishlist } from './components/KattyWishlist';
 import { FloatingRoyalCalendar } from './components/FloatingRoyalCalendar';
 import { Language, TRANSLATIONS } from './translations';
+import { getAssetUrl } from './utils';
 import { 
   MapPin, Volume2, VolumeX, Star, Compass 
 } from 'lucide-react';
@@ -30,33 +31,33 @@ export default function App() {
 
   useEffect(() => {
     const assetsToPreload = [
-      '/Envelope-closed.webp',
-      '/Envelope_flaps_opening.mp4',
-      '/calendar-closed.webp',
-      '/calendar-open.webp',
-      '/cake.webp',
-      '/katty.webp',
-      '/wax-seal.webp',
-      '/balloons-left.webp',
-      '/balloons-right.webp',
-      '/banner.jpeg',
-      '/second-banner.jpeg',
-      '/pastel-cloud-bg.jpg',
-      '/unicorn_video_poster.jpg',
-      '/katty-balloons.jpg',
-      '/katty-tea-party.jpg',
-      '/katty-unicorn.jpg',
-      '/katty-wand.jpg',
-      '/gift-box-unicorn.webp',
-      '/gift-box-butterfly.webp',
-      '/gift-box-celestial.webp',
-      '/gift-reward-1.webp',
-      '/gift-reward-2.webp',
-      '/gift-reward-3.webp',
-      '/floating-unicorn-cloud.webp',
-      '/princess-birthday-music.m4a',
-      '/magic-wand-sfx.mp3',
-      '/unicorn_and_fairies.mp4'
+      getAssetUrl('/Envelope-closed.webp'),
+      getAssetUrl('/Envelope_flaps_opening.mp4'),
+      getAssetUrl('/calendar-closed.webp'),
+      getAssetUrl('/calendar-open.webp'),
+      getAssetUrl('/cake.webp'),
+      getAssetUrl('/katty.webp'),
+      getAssetUrl('/wax-seal.webp'),
+      getAssetUrl('/balloons-left.webp'),
+      getAssetUrl('/balloons-right.webp'),
+      getAssetUrl('/banner.jpeg'),
+      getAssetUrl('/second-banner.jpeg'),
+      getAssetUrl('/pastel-cloud-bg.jpg'),
+      getAssetUrl('/unicorn_video_poster.jpg'),
+      getAssetUrl('/katty-balloons.jpg'),
+      getAssetUrl('/katty-tea-party.jpg'),
+      getAssetUrl('/katty-unicorn.jpg'),
+      getAssetUrl('/katty-wand.jpg'),
+      getAssetUrl('/gift-box-unicorn.webp'),
+      getAssetUrl('/gift-box-butterfly.webp'),
+      getAssetUrl('/gift-box-celestial.webp'),
+      getAssetUrl('/gift-reward-1.webp'),
+      getAssetUrl('/gift-reward-2.webp'),
+      getAssetUrl('/gift-reward-3.webp'),
+      getAssetUrl('/floating-unicorn-cloud.webp'),
+      getAssetUrl('/princess-birthday-music.m4a'),
+      getAssetUrl('/magic-wand-sfx.mp3'),
+      getAssetUrl('/unicorn_and_fairies.mp4')
     ];
 
     let loadedCount = 0;
@@ -344,14 +345,14 @@ export default function App() {
       {/* Magic Wand SFX Audio Element */}
       <audio
         ref={sfxAudioRef}
-        src="/magic-wand-sfx.mp3"
+        src={getAssetUrl('/magic-wand-sfx.mp3')}
         preload="auto"
       />
 
       {/* Background Music Audio Element */}
       <audio
         ref={bgmAudioRef}
-        src="/princess-birthday-music.m4a"
+        src={getAssetUrl('/princess-birthday-music.m4a')}
         loop
         preload="auto"
       />
@@ -508,8 +509,8 @@ export default function App() {
                   {/* Envelope Opening MP4 Video */}
                   <video
                     ref={envelopeVideoRef}
-                    src="/Envelope_flaps_opening.mp4"
-                    poster="/Envelope-closed.webp"
+                    src={getAssetUrl('/Envelope_flaps_opening.mp4')}
+                    poster={getAssetUrl('/Envelope-closed.webp')}
                     playsInline
                     preload="auto"
                     muted={false}
@@ -521,7 +522,7 @@ export default function App() {
                   {/* Closed Envelope Image: Visible initially until seal is touched, then hidden to reveal video */}
                   {!isSealDissolved && (
                     <img
-                      src="/Envelope-closed.webp"
+                      src={getAssetUrl('/Envelope-closed.webp')}
                       alt="Royal Birthday Envelope"
                       className="absolute inset-0 w-full h-full object-cover block select-none pointer-events-none z-10 rounded-none"
                       referrerPolicy="no-referrer"
@@ -554,7 +555,7 @@ export default function App() {
                           {/* Wax Seal with Rich Drop Shadow and Masked Light Sweep Effect */}
                           <div className="relative w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center filter drop-shadow-[0_8px_8px_rgba(0,0,0,0.65)] drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]">
                             <img 
-                              src="/wax-seal.webp" 
+                              src={getAssetUrl('/wax-seal.webp')} 
                               alt="Royal Wax Seal" 
                               className="w-full h-full object-contain block select-none pointer-events-none"
                               referrerPolicy="no-referrer"
@@ -564,8 +565,8 @@ export default function App() {
                             <div 
                               className="absolute inset-0 pointer-events-none overflow-hidden"
                               style={{
-                                maskImage: "url('/wax-seal.webp')",
-                                WebkitMaskImage: "url('/wax-seal.webp')",
+                                maskImage: `url('${getAssetUrl('/wax-seal.webp')}')`,
+                                WebkitMaskImage: `url('${getAssetUrl('/wax-seal.webp')}')`,
                                 maskSize: "contain",
                                 WebkitMaskSize: "contain",
                                 maskRepeat: "no-repeat",
@@ -619,7 +620,7 @@ export default function App() {
               <div 
                 ref={parallaxTextureRef}
                 className="absolute -top-[50%] -bottom-[50%] left-0 right-0 bg-cover bg-top opacity-35 mix-blend-soft-light will-change-transform"
-                style={{ backgroundImage: "url('/pastel-cloud-bg.jpg')" }}
+                style={{ backgroundImage: `url('${getAssetUrl('/pastel-cloud-bg.jpg')}')` }}
               />
 
               {/* Layer 3: Floating Iridescent Soap Bubbles with organic drifting movement (No emoji stars) */}
@@ -684,7 +685,7 @@ export default function App() {
                 }}
               >
                 <motion.img 
-                  src="/banner.jpeg" 
+                  src={getAssetUrl('/banner.jpeg')} 
                   alt="Katty's Castle Birthday Party Banner" 
                   className="w-full h-auto block select-none object-top origin-top will-change-transform"
                   animate={{
@@ -711,7 +712,7 @@ export default function App() {
                   transition={{ duration: 1.2, delay: 0.35, type: 'spring', damping: 14 }}
                 >
                   <motion.img
-                    src="/balloons-left.webp"
+                    src={getAssetUrl('/balloons-left.webp')}
                     alt="Birthday Balloons Left"
                     className="w-full h-auto drop-shadow-xl"
                     animate={{ y: [0, -12, 0, 10, 0], rotate: [0, 2, 0, -2, 0] }}
@@ -734,7 +735,7 @@ export default function App() {
                   transition={{ duration: 1.2, delay: 0.45, type: 'spring', damping: 14 }}
                 >
                   <motion.img
-                    src="/balloons-right.webp"
+                    src={getAssetUrl('/balloons-right.webp')}
                     alt="Birthday Balloons Right"
                     className="w-full h-auto drop-shadow-xl"
                     animate={{ y: [0, 10, 0, -12, 0], rotate: [0, -2, 0, 2, 0] }}
@@ -760,7 +761,7 @@ export default function App() {
                 >
                   <div className="w-full h-full rounded-full overflow-hidden bg-white relative">
                     <img 
-                      src="/katty.webp" 
+                      src={getAssetUrl('/katty.webp')} 
                       alt="Princess Katty" 
                       className="w-full h-full object-cover"
                     />
@@ -825,7 +826,7 @@ export default function App() {
                     }}
                   >
                     <img 
-                      src="/cake.webp" 
+                      src={getAssetUrl('/cake.webp')} 
                       alt="Katty's Birthday Cake" 
                       className="w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 object-contain mx-auto drop-shadow-xl"
                     />
@@ -860,7 +861,7 @@ export default function App() {
                       transition={{ duration: 0.6, type: 'spring' }}
                     >
                       <img 
-                        src="/cake.webp" 
+                        src={getAssetUrl('/cake.webp')} 
                         alt="Katty's Birthday Cake" 
                         className="w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 object-contain mx-auto drop-shadow-xl"
                       />
@@ -885,8 +886,8 @@ export default function App() {
               <div className="absolute top-0 left-0 right-0 w-full pointer-events-none overflow-hidden">
                 <motion.video 
                   ref={secondBgVideoRef}
-                  src="/unicorn_and_fairies.mp4"
-                  poster="/unicorn_video_poster.jpg"
+                  src={getAssetUrl('/unicorn_and_fairies.mp4')}
+                  poster={getAssetUrl('/unicorn_video_poster.jpg')}
                   autoPlay
                   loop
                   muted
@@ -905,7 +906,7 @@ export default function App() {
                   viewport={{ once: false, amount: "some", margin: "80px 0px" }}
                   transition={{ duration: 1.2, ease: 'easeOut' }}
                 >
-                  <source src="/unicorn_and_fairies.mp4" type="video/mp4" />
+                  <source src={getAssetUrl('/unicorn_and_fairies.mp4')} type="video/mp4" />
                 </motion.video>
                 {/* Ultra-soft gradual multi-stop cloud mist transition at bottom of video across Area 2 */}
                 <div 
@@ -1011,7 +1012,7 @@ export default function App() {
                     }}
                   >
                     <img
-                      src="/floating-unicorn-cloud.webp"
+                      src={getAssetUrl('/floating-unicorn-cloud.webp')}
                       alt="Dreamy Unicorn on Cloud"
                       className="w-48 sm:w-56 h-auto object-contain filter drop-shadow-[0_12px_24px_rgba(236,72,153,0.22)]"
                       referrerPolicy="no-referrer"

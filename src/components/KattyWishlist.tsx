@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import confetti from 'canvas-confetti';
 import { Language, TRANSLATIONS } from '../translations';
+import { getAssetUrl } from '../utils';
 
 interface WishItem {
   id: string;
@@ -68,7 +69,7 @@ const ScratchBox: React.FC<ScratchBoxProps> = ({ item, displayName, index, isRev
 
     const img = new Image();
     img.crossOrigin = 'anonymous';
-    img.src = item.boxImage;
+    img.src = getAssetUrl(item.boxImage);
     img.onload = () => {
       ctx.clearRect(0, 0, width, height);
       // Draw gift box directly on canvas
@@ -245,7 +246,7 @@ const ScratchBox: React.FC<ScratchBoxProps> = ({ item, displayName, index, isRev
               className="absolute inset-0 flex items-center justify-center p-1"
             >
               <img
-                src={item.rewardImage}
+                src={getAssetUrl(item.rewardImage)}
                 alt={item.name}
                 className="w-full h-full object-contain pointer-events-none select-none filter drop-shadow-[0_10px_16px_rgba(0,0,0,0.18)]"
                 referrerPolicy="no-referrer"
