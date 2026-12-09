@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Quicksand', sans-serif;
+    background-color: #fcf8ff;
+    color: #2d1b4e;
+  }
+  .gradient-banner-background {
+    background-image: url('/second-banner.jpeg');
+    background-size: 1000% 1000%;
+    background-position: center;
+    filter: blur(40px);
+  }
+}
+
+.font-fredoka {
+  font-family: 'Fredoka', sans-serif;
+}
+
+.font-pacifico {
+  font-family: 'Pacifico', cursive;
+}
+
+.font-quicksand {
+  font-family: 'Quicksand', sans-serif;
+}
+
+.font-coiny {
+  font-family: 'Coiny', cursive;
+}
+
+.font-kantumruy-bold {
+  font-family: 'Kantumruy Pro', sans-serif !important;
+  font-weight: 700 !important;
+}
+
+.font-kantumruy-regular {
+  font-family: 'Kantumruy Pro', sans-serif !important;
+  font-weight: 500 !important;
+}
+
+/* Ensure no clipping on script fonts with high ascenders and deep descenders */
+.pacifico-heading {
+  font-family: 'Coiny', cursive;
+  line-height: 1.45;
+  padding-top: 0.25em;
+  padding-bottom: 0.25em;
+  padding-left: 0.35em;
+  padding-right: 0.35em;
+  overflow: visible;
+  display: inline-block;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Automatic typography rules for Khmer (KH) language mode:
+   Headers & bold text use "Kantumruy Pro Bold" (weight 700)
+   Body & normal text use "Kantumruy Pro Medium" (weight 500) */
+[data-lang="kh"] h1,
+[data-lang="kh"] h2,
+[data-lang="kh"] h3,
+[data-lang="kh"] h4,
+[data-lang="kh"] h5,
+[data-lang="kh"] h6,
+[data-lang="kh"] .pacifico-heading,
+[data-lang="kh"] .font-coiny,
+[data-lang="kh"] .font-pacifico,
+[data-lang="kh"] strong,
+[data-lang="kh"] b,
+[data-lang="kh"] .font-bold,
+[data-lang="kh"] .font-extrabold,
+[data-lang="kh"] .font-black,
+[data-lang="kh"] .font-semibold {
+  font-family: 'Kantumruy Pro', sans-serif !important;
+  font-weight: 700 !important;
+}
+
+[data-lang="kh"] p,
+[data-lang="kh"] span:not(.font-bold):not(.font-extrabold):not(.font-black):not(.font-semibold),
+[data-lang="kh"] div:not(.font-bold):not(.font-extrabold):not(.font-black):not(.font-semibold),
+[data-lang="kh"] a:not(.font-bold):not(.font-extrabold):not(.font-black):not(.font-semibold),
+[data-lang="kh"] button:not(.font-bold):not(.font-extrabold):not(.font-black):not(.font-semibold),
+[data-lang="kh"] .font-quicksand,
+[data-lang="kh"] .font-fredoka:not(.font-bold):not(.font-extrabold):not(.font-black):not(.font-semibold) {
+  font-family: 'Kantumruy Pro', sans-serif !important;
+  font-weight: 500 !important;
+}
+
+
+/* Dreamy Pastel Cloud Background benchmarked from user screenshot with ultra-gradual transitions */
+.pastel-cloud-benchmark-bg {
+  background: 
+    radial-gradient(ellipse 80% 60% at 20% 12%, rgba(216, 180, 254, 0.4) 0%, transparent 70%),
+    radial-gradient(ellipse 75% 55% at 85% 22%, rgba(253, 186, 116, 0.42) 0%, transparent 70%),
+    radial-gradient(ellipse 80% 60% at 15% 42%, rgba(125, 211, 252, 0.38) 0%, transparent 70%),
+    radial-gradient(ellipse 85% 65% at 85% 60%, rgba(254, 240, 138, 0.42) 0%, transparent 70%),
+    radial-gradient(ellipse 80% 60% at 20% 78%, rgba(244, 114, 182, 0.35) 0%, transparent 70%),
+    radial-gradient(ellipse 75% 60% at 80% 92%, rgba(192, 132, 252, 0.35) 0%, transparent 70%),
+    linear-gradient(180deg, 
+      #F5EEF8 0%, 
+      #FCE7F3 15%, 
+      #FED7AA 30%, 
+      #FEF08A 45%, 
+      #E0F2FE 60%, 
+      #BAE6FD 75%, 
+      #DDD6FE 88%, 
+      #FBCFE8 100%
+    );
+  background-size: 100% 100%;
+}
+
+/* Iridescent Floating Soap Bubbles */
+.iridescent-bubble {
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.4) 22%, rgba(253, 186, 116, 0.3) 48%, rgba(192, 132, 252, 0.35) 75%, rgba(125, 211, 252, 0.4) 100%);
+  box-shadow: inset -2px -2px 6px rgba(255, 255, 255, 0.8), 0 0 10px rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+}
+
